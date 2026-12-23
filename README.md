@@ -23,10 +23,34 @@ EduShare is a comprehensive educational platform designed to make quality educat
 - **Events Management** - Post and update events
 - **Aspire Administration** - Add career roadmaps
 - **Multiple File Support** - Upload multiple files for the same unit
+- **AI Chatbot Assistant** - Built-in AI assistant for stats, files, and navigation
+- **Responsive Design** - Fully mobile-friendly admin interface
 
 ---
 
-## 🚀 Getting Started
+## 🎨 UI Preview
+
+The EduShare Portal features a modern, responsive, and professional design:
+
+### Student Dashboard
+- Clean card-based layout with course/semester/subject filters
+- Mobile-friendly grid that adapts to any screen size
+- Dark/light compatible color scheme
+
+### Admin Panel
+- Modern header with system stats and navigation tabs
+- Floating AI chatbot assistant (🤖 bottom-right)
+- Responsive cards for file management, questions, events, and projects
+- Touch-friendly buttons and inputs for mobile devices
+
+### Live Demo
+> 🌐 **View Live UI Demo:** [https://avinashyadav01.github.io/edusharee/](https://avinashyadav01.github.io/edusharee/)
+
+*(Enable GitHub Pages from Settings → Pages → Source: `docs` folder)*
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
 - Node.js (v12 or higher)
@@ -56,9 +80,6 @@ EduShare is a comprehensive educational platform designed to make quality educat
 
 ---
 
-## 🔐 Admin Credentials
-
-**Password:** `AVINAShSATYAM7`
 
 ---
 

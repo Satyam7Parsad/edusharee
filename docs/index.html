@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduShare - UI Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #1e293b; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; text-align: center; }
+        .header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .header p { opacity: 0.9; font-size: 1.1rem; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card h2 { color: #667eea; margin-bottom: 1rem; }
+        .card .demo-link { display: inline-block; margin-top: 1rem; padding: 0.75rem 1.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; }
+        .card .demo-link:hover { opacity: 0.9; }
+        .preview { background: #f1f5f9; border-radius: 8px; padding: 1rem; margin-top: 1rem; min-height: 200px; display: flex; align-items: center; justify-content: center; color: #64748b; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem; }
+        .feature { text-align: center; padding: 1rem; }
+        .feature i { font-size: 2rem; color: #667eea; margin-bottom: 0.5rem; }
+        .footer { text-align: center; padding: 2rem; color: #64748b; }
+        @media (max-width: 768px) { .header h1 { font-size: 1.75rem; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-graduation-cap"></i> EduShare Portal</h1>
+        <p>Easy Sharing, Easy Learning - Modern Educational Platform</p>
+    </div>
+    <div class="container">
+        <div class="features">
+            <div class="feature"><i class="fas fa-mobile-alt"></i><p>Fully Responsive</p></div>
+            <div class="feature"><i class="fas fa-robot"></i><p>AI Chatbot</p></div>
+            <div class="feature"><i class="fas fa-shield-alt"></i><p>Secure</p></div>
+            <div class="feature"><i class="fas fa-palette"></i><p>Modern UI</p></div>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <h2><i class="fas fa-tachometer-alt"></i> Student Dashboard</h2>
+                <p>Student portal with project sharing, question bank, events, and aspire section.</p>
+                <div class="preview">Student Portal UI Preview</div>
+                <a href="dashboard.html" class="demo-link">View Demo</a>
+            </div>
+            <div class="card">
+                <h2><i class="fas fa-cog"></i> Admin Panel</h2>
+                <p>Admin dashboard with stats, file management, and AI chatbot assistant.</p>
+                <div class="preview">Admin Panel UI Preview</div>
+                <a href="admin.html" class="demo-link">View Demo</a>
+            </div>
+            <div class="card">
+                <h2><i class="fas fa-lock"></i> Login Page</h2>
+                <p>Secure admin login with environment-based authentication.</p>
+                <div class="preview">Login Page UI Preview</div>
+                <a href="login.html" class="demo-link">View Demo</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <p>Built with Node.js, Express, Cloudinary | <a href="https://github.com/Avinashyadav01/edusharee">GitHub</a></p>
+    </div>
+</body>
+</html>

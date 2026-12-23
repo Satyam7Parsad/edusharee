@@ -12,7 +12,7 @@ The server will start on: **http://localhost:3005**
 ### 2. Admin Access
 - **Advanced Dashboard**: `http://localhost:3005/admin.html`
 - **Basic Admin Panel**: `http://localhost:3005/admin`
-- **Password**: `AVINAShSATYAM7`
+- **Password**: Set via `ADMIN_PASSWORD` environment variable (see README)
 
 ---
 
@@ -37,7 +37,7 @@ The server will start on: **http://localhost:3005**
 - **🚫 Block Users**: Security controls
 
 ### ⚙️ **System Configuration**
-- **🔐 Change Password**: Update admin credentials
+- **🔐 Change Password**: Update admin credentials via environment variable
 - **🔧 Maintenance Mode**: System management
 - **📧 Email Settings**: Notification controls
 - **📋 Download Tracking**: Analytics toggle
@@ -66,7 +66,7 @@ The server will start on: **http://localhost:3005**
 
 ### **Essential Controls**
 ✅ **File Upload/Delete** - Complete content management
-✅ **Password Management** - Security updates
+✅ **Password Management** - Security updates via environment variable
 ✅ **User Activity Tracking** - Real-time monitoring
 ✅ **System Statistics** - Performance metrics
 ✅ **Backup Creation** - Data protection
@@ -75,17 +75,22 @@ The server will start on: **http://localhost:3005**
 ### **Advanced Features**
 ✅ **Real-time Dashboard** - Live system monitoring
 ✅ **API-based Operations** - Modern admin interface
-✅ **Secure Authentication** - Session-based access
+✅ **Secure Authentication** - Session-based access with env-managed password
 ✅ **File Manager** - Professional file operations
 ✅ **System Health Monitoring** - Performance tracking
 ✅ **Activity Logging** - Complete audit trail
 
 ### **Security Features**
-✅ **Session Management** - Secure admin access
-✅ **Password Protection** - Encrypted credentials
-✅ **Activity Monitoring** - Security audit logs
+✅ **Session Management** - Secure admin access via environment-managed password
+✅ **Password Protection** - Credentials from environment variables only (never hardcoded)
 ✅ **File Validation** - Upload security checks
 ✅ **Access Control** - User permission management
+
+### **Environment Variables**
+- **ADMIN_PASSWORD**: Admin password (set in .env file; read from environment at runtime)
+- **CLOUDINARY_CLOUD_NAME**: Cloudinary cloud name
+- **CLOUDINARY_API_KEY**: Cloudinary API key
+- **CLOUDINARY_API_SECRET**: Cloudinary API secret
 
 ---
 
@@ -119,11 +124,11 @@ The server will start on: **http://localhost:3005**
 - **File Management** - Upload, delete, organize
 - **User Analytics** - Track engagement and usage
 - **System Monitoring** - CPU, memory, storage
-- **Security Controls** - Password, sessions, logs
+- **Security Controls** - Environment-managed passwords
 
 ### **Enterprise Features**
 - **API-based Backend** - Modern REST endpoints
-- **Session Management** - Secure authentication
+- **Session Management** - Secure authentication via environment variables
 - **Activity Logging** - Complete audit trail
 - **Backup System** - Data protection
 - **Real-time Statistics** - Live performance metrics
@@ -138,9 +143,14 @@ cd college-portal-main
 node server.js
 ```
 
+### **Set Up Environment Variables**
+1. Copy `.env.example` to `.env`
+2. Add your Cloudinary credentials and admin password to `.env`
+3. Start server: `node server.js`
+
 ### **Access Admin Dashboard**
 1. Open browser: `http://localhost:3005/admin.html`
-2. Enter password: `AVINAShSATYAM7`
+2. Enter your admin password
 3. Full admin control at your fingertips!
 
 ### **Student Access**
@@ -173,7 +183,7 @@ node server.js
 ## 🔐 Security Features
 
 ### **Admin Authentication**
-- Password: `AVINAShSATYAM7`
+- Password from environment variable `ADMIN_PASSWORD`
 - Session-based security
 - Automatic logout on inactivity
 
@@ -183,10 +193,15 @@ node server.js
 - Access logging
 
 ### **System Security**
+- No hardcoded secrets - all credentials from environment variables
 - Session management
 - Input validation
 - Error handling
 
----
+### **Why Environment Variables Matter**
+- Keeps credentials out of git history
+- Safe for public repository sharing
+- Easy to rotate passwords without code changes
+- Follows security best practices for Node.js apps
 
 Your EducationHub portal now has **professional-grade admin controls** with complete file management, user analytics, system monitoring, and security features!

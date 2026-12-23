@@ -7,16 +7,18 @@ const cloudinary = require('cloudinary').v2;
 
 const port = process.env.PORT || 3005;
 
-// Cloudinary Configuration
+// Cloudinary Configuration (use environment variables; never hardcode secrets)
 cloudinary.config({
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME || 'daxenphv6',
-    api_key: process.env.CLOUDINARY_API_KEY || '324113858182165',
-    api_secret: process.env.CLOUDINARY_API_SECRET || '0d9azlGrE'
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
-// Admin credentials (you can change this password)
-const ADMIN_PASSWORD = 'SATYAM777';
-let adminSessions = new Set();
+// Admin credentials (change via environment variable)
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+if (!ADMIN_PASSWORD) {
+    console.error('WARNING: ADMIN_PASSWORD is not set. Admin login is disabled.');
+}
 
 // Analytics and monitoring data
 let userStats = {
@@ -229,6 +231,12 @@ const server = http.createServer((req, res) => {
 
     if (pathname === '/admin/backup' && req.method === 'POST') {
         handleBackupCreate(req, res);
+        return;
+    }
+
+    // AI Chatbot endpoint to manage app operations
+    if (pathname === '/api/chat' && req.method === 'POST') {
+        handleChat(req, res);
         return;
     }
 
@@ -1902,4 +1910,69 @@ if (process.env.VERCEL !== '1') {
 }
 
 // Export for Vercel
-module.exports = server;
+module.exports = server;// AI Chatbot handler - manages app operations via natural language requests
+function handleChat(req, res) {
+    let body = '';
+    req.on('data', chunk => {
+        body += chunk.toString();
+    });
+
+    req.on('end', () => {
+        let message = '';
+        try {
+            const data = JSON.parse(body);
+            message = data.message || '';
+        } catch (e) {
+            const formData = querystring.parse(body);
+            message = formData.message || '';
+        }
+
+        const lowerMsg = message.toLowerCase();
+        let reply = '';
+
+        // Get system stats
+        if (lowerMsg.includes('stats') || lowerMsg.includes('statistics')) {
+            const files = fs.readdirSync(uploadsDir);
+            reply = JSON.stringify({
+                type: 'stats',
+                activeUsers: userStats.activeUsers,
+                totalDownloads: userStats.totalDownloads,
+                totalFiles: files.length,
+                systemHealth: userStats.systemHealth
+            });
+        }
+        // List files
+        else if (lowerMsg.includes('list files') || lowerMsg.includes('show files')) {
+            const files = fs.readdirSync(uploadsDir).map(f => f);
+            reply = JSON.stringify({
+                type: 'files',
+                files: files
+            });
+        }
+        // Get app info
+        else if (lowerMsg.includes('help') || lowerMsg.includes('info') || lowerMsg.includes('what can you do')) {
+            reply = JSON.stringify({
+                type: 'info',
+                message: 'I am EduShare AI Assistant. I can help you with: 1) View system stats (say "stats"), 2) List uploaded files (say "list files"), 3) Get app info (say "help"), 4) Navigate to admin panel, 5) Answer questions about courses and subjects.'
+            });
+        }
+        // Navigation help
+        else if (lowerMsg.includes('admin') || lowerMsg.includes('dashboard')) {
+            reply = JSON.stringify({
+                type: 'navigate',
+                url: '/admin.html',
+                message: 'You can access the admin panel at /admin.html'
+            });
+        }
+        // Default response
+        else {
+            reply = JSON.stringify({
+                type: 'default',
+                message: 'I understand you said: "' + message + '". I can help with stats, files, and app info. Try "stats", "list files", or "help".'
+            });
+        }
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ reply: JSON.parse(reply) }));
+    });
+}
